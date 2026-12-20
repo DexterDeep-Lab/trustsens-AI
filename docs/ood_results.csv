@@ -1,0 +1,7 @@
+ood_set,score,auroc
+OOD extreme,low_confidence,0.5336
+OOD extreme,disagreement,0.7891
+OOD extreme,mahalanobis,0.9998
+OOD shuffled,low_confidence,0.5703
+OOD shuffled,disagreement,0.6942
+OOD shuffled,mahalanobis,0.9869
