@@ -226,3 +226,6 @@ data/*
 !docs/*.csv
 venv/
 !models/*.parquet
+knowledge_base/*.pdf
+models/kb.index
+models/kb_chunks.json
