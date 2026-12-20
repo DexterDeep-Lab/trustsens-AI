@@ -1,0 +1,7 @@
+setup,AUROC (default),ECE,error-detection AUROC,acc @ 50% coverage,acc @ 80% coverage
+1. XGBoost (raw),0.7127,0.0394,0.7101,0.8904,0.8348
+2. + temperature scaling,0.7127,0.0175,0.7101,0.8904,0.8348
+3. + 3-model ensemble,0.7141,0.0176,0.7122,0.8907,0.8355
+4. MLP + MC Dropout (calibrated),0.7067,0.0169,0.7045,0.888,0.8337
+5. Ensemble + MLP blend (calibrated),0.7137,0.0165,0.709,0.8905,0.8357
+6. Ensemble + learned trust score,0.7141,0.0176,0.7142,0.8916,0.8367
