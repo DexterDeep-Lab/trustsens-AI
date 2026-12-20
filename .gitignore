@@ -223,5 +223,6 @@ __marimo__/
 data/*
 !data/.gitkeep
 *.parquet
-*.csv
+!docs/*.csv
 venv/
+!models/*.parquet

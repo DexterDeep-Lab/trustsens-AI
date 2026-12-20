@@ -1,0 +1,5 @@
+set,model,accuracy,auroc,ece
+calib,MLP (single pass),0.7709,0.7126,0.0495
+calib,MLP + MC Dropout,0.7711,0.7126,0.0486
+test,MLP (single pass),0.7881,0.7068,0.0374
+test,MLP + MC Dropout,0.7882,0.7067,0.0364

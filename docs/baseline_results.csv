@@ -1,0 +1,5 @@
+set,model,accuracy,f1,auroc,ece
+calib,LogisticRegression,0.7696,0.0478,0.706,0.0557
+test,LogisticRegression,0.7868,0.0174,0.6983,0.048
+calib,XGBoost,0.7732,0.1394,0.7181,0.0518
+test,XGBoost,0.7878,0.1476,0.7127,0.0394
