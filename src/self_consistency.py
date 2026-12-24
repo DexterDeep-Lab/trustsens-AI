@@ -5,7 +5,7 @@ import numpy as np
 from google.genai import types
 from rag import embed, client, MODEL, retrieve, build_prompt, REFUSAL, MIN_SCORE
 
-N = 5
+N = 3
 
 
 def check(question, n=N):
@@ -16,13 +16,19 @@ def check(question, n=N):
                 "consistency": None, "cited": 0.0, "answer": REFUSAL}
 
     prompt = build_prompt(question, hits)
+  
     answers = []
-    for _ in range(n):
-        r = client.models.generate_content(
-            model=MODEL, contents=prompt,
-            config=types.GenerateContentConfig(temperature=0.9))
-        answers.append(r.text.strip())
-        time.sleep(1)
+    try:
+        for _ in range(n):
+            r = client.models.generate_content(
+                model=MODEL, contents=prompt,
+                config=types.GenerateContentConfig(temperature=0.9))
+            answers.append(r.text.strip())
+            time.sleep(1)
+    except Exception as e:
+        return {"label": "UNAVAILABLE", "why": f"LLM call failed: {str(e)[:80]}",
+                "top_score": top, "consistency": None, "cited": 0.0,
+                "answer": "(Gemini unavailable)"}
 
     E = embed.encode(answers, normalize_embeddings=True)
     sims = E @ E.T

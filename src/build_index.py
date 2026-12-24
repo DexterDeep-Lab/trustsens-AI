@@ -26,15 +26,24 @@ def chunk(text, size=800, overlap=150):
     return out
 
 def split_md(text):
-    parts, cur = [], []
+    parts, title, cur = [], "", []
+
+    def flush():
+        body = "\n".join(cur).strip()
+        if len(body) > 60:
+            parts.append(body)
+        for ln in cur:
+            if ln.startswith("- ") and len(ln) > 40:
+                parts.append(f"{title}\n{ln}")
+
     for line in text.splitlines():
-        if line.startswith("## ") and cur:
-            parts.append("\n".join(cur))
+        if line.startswith("## "):
+            flush()
             cur = []
+            title = line
         cur.append(line)
-    if cur:
-        parts.append("\n".join(cur))
-    return [p.strip() for p in parts if len(p.strip()) > 60]
+    flush()
+    return parts
 
 chunks = []
 for f in sorted(KB.iterdir()):
