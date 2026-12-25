@@ -4,6 +4,9 @@ import numpy as np
 import pandas as pd
 import requests
 import streamlit as st
+import subprocess
+import sys
+import time
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS, DOCS = ROOT / "models", ROOT / "docs"
@@ -23,12 +26,31 @@ def post(path, payload):
     return r.json()
 
 
-try:
-    requests.get(f"{API}/health", timeout=5).raise_for_status()
-except Exception:
-    st.error(f"Cannot reach the API at {API}. Start it first: "
-             "python -m uvicorn api.main:app --port 8000")
-    st.stop()
+@st.cache_resource
+def start_api():
+    return subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "api.main:app",
+         "--host", "127.0.0.1", "--port", "8000"], cwd=str(ROOT))
+
+
+def api_ready():
+    try:
+        requests.get(f"{API}/health", timeout=2).raise_for_status()
+        return True
+    except Exception:
+        return False
+
+
+if not api_ready():
+    start_api()
+    with st.spinner("Starting the TrustSense backend (about 30 seconds)..."):
+        for _ in range(60):
+            if api_ready():
+                break
+            time.sleep(1)
+    if not api_ready():
+        st.error("The backend did not start. Check the app logs.")
+        st.stop()
 
 demo = load_demo()
 if "calls" not in st.session_state:

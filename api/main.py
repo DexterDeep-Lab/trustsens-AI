@@ -4,6 +4,7 @@ import pandas as pd
 import xgboost as xgb
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+import subprocess
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -12,13 +13,16 @@ import trust_engine as te
 app = FastAPI(title="TrustSense AI API", version="1.0")
 demo = pd.read_parquet(ROOT / "models" / "demo_sample.parquet")
 
+def ensure_index():
+    if not (ROOT / "models" / "kb.index").exists():
+        subprocess.run([sys.executable, str(ROOT / "src" / "build_index.py")], check=True)
 
 class AssessRequest(BaseModel):
     loan_id: int
     overrides: dict[str, float] = Field(default_factory=dict)
 
 
-class AskRequest(BaseModel):
+class AskRequest(ensure_index):
     question: str
     verify: bool = False
 
@@ -70,7 +74,7 @@ def ask(req: AskRequest):
     text, hits = rag.answer(req.question)
     return {"answer": text, "sources": [h["source"] for h in hits]}
 
-class ExplainRequest(BaseModel):
+class ExplainRequest(ensure_index):
     decision: str
     reason: str
     p_default: float
@@ -81,7 +85,7 @@ class ExplainRequest(BaseModel):
 
 
 @app.post("/explain")
-def explain(req: ExplainRequest):
+def explain(req: ensure_index):
     import rag
     factors = ", ".join(
         f"{f['feature']} ({'raises' if f['effect'] > 0 else 'lowers'} risk)"
