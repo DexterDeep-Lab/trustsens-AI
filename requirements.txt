@@ -1,0 +1,15 @@
+numpy
+pandas
+pyarrow
+xgboost
+scikit-learn
+fastapi
+uvicorn
+pydantic
+requests
+streamlit
+google-genai
+python-dotenv
+pypdf
+faiss-cpu
+sentence-transformers

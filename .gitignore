@@ -229,3 +229,5 @@ venv/
 knowledge_base/*.pdf
 models/kb.index
 models/kb_chunks.json
+.claude/
+.agents/
